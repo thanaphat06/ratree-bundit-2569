@@ -102,19 +102,19 @@ export async function renderTicket(canvas: HTMLCanvasElement, data: TicketData) 
   const posterY = stripH + 26
   const posterBottom = posterY + posterH
 
-  const halfW = (W - side * 2) / 2
-  const colX1 = side
-  const colX2 = side + halfW + 10
-  const infoTop = posterBottom + 48
-  const r1Lbl = infoTop + 30, r1Val = infoTop + 74
-  const r2Lbl = infoTop + 138, r2Val = infoTop + 182
-  // QR สองอัน: เช็คอิน (ซ้าย) + ใบกำหนดการ (ขวา)
-  const qrSize = 220
-  const qrTop = infoTop + 240
-  const leftQRx = side + halfW / 2 - qrSize / 2
-  const rightQRx = side + halfW + halfW / 2 - qrSize / 2
-  const capY = qrTop + qrSize + 32
-  const H = capY + 26 + stripH
+  // ส่วนล่าง: QR ใบกำหนดการ (ซ้าย) + ตารางข้อมูล (ขวา)
+  const qrSize = 280
+  const infoTop = posterBottom + 50
+  const colX1 = side + qrSize + 60
+  const colX2 = colX1 + 360
+  const r1Lbl = infoTop + 36, r1Val = infoTop + 82
+  const r2Lbl = infoTop + 156, r2Val = infoTop + 202
+  const capY = infoTop + qrSize + 30
+  const H = Math.max(capY, r2Val) + 28 + stripH
+  // QR เช็คอิน (รหัส นศ.) วางช่วงล่าง-ขวาของโปสเตอร์ (เล็กลง)
+  const ciSize = 128
+  const ciX = side + posterW - ciSize - 24
+  const ciY = posterY + Math.round(posterH * 0.64)
 
   canvas.width = W * scale
   canvas.height = H * scale
@@ -154,8 +154,31 @@ export async function renderTicket(canvas: HTMLCanvasElement, data: TicketData) 
   roundRect(ctx, side, posterY, posterW, posterH, 18)
   ctx.stroke()
 
-  // ---- ตาราง Name / Nickname / Student ID / Year Level (แถวบน) ----
-  const cellMax = halfW - 30
+  // ---- QR เช็คอิน (รหัส นศ.) มุมขวาบนบนโปสเตอร์ สำหรับผู้จัดสแกนตรวจคนเข้า ----
+  try {
+    const ciUrl = await QRCode.toDataURL(data.student_id, {
+      margin: 1,
+      width: ciSize * scale,
+      color: { dark: '#1F1A17', light: '#FFFFFF' },
+    })
+    const ciImg = await loadImage(ciUrl)
+    ctx.fillStyle = '#ffffff'
+    roundRect(ctx, ciX - 12, ciY - 12, ciSize + 24, ciSize + 52, 14)
+    ctx.fill()
+    ctx.strokeStyle = 'rgba(138,110,82,0.3)'
+    ctx.lineWidth = 2
+    roundRect(ctx, ciX - 12, ciY - 12, ciSize + 24, ciSize + 52, 14)
+    ctx.stroke()
+    ctx.drawImage(ciImg, ciX, ciY, ciSize, ciSize)
+    ctx.fillStyle = C.orangeDeep
+    ctx.font = `600 24px ${THAI}`
+    ctx.textAlign = 'center'
+    ctx.fillText('เช็คอิน', ciX + ciSize / 2, ciY + ciSize + 30)
+    ctx.textAlign = 'left'
+  } catch { /* ข้าม */ }
+
+  // ---- ตาราง Name / Nickname / Student ID / Year Level ----
+  const cellMax = 340
 
   function cell(label: string, value: string, x: number, lblY: number, valY: number) {
     ctx.textAlign = 'left'
@@ -182,27 +205,14 @@ export async function renderTicket(canvas: HTMLCanvasElement, data: TicketData) 
   cell('Student ID.', sidShown, colX1, r2Lbl, r2Val)
   cell('Year Level.', data.year_level ? `${data.year_level}` : '-', colX2, r2Lbl, r2Val)
 
-  // ---- QR 2 อัน (แถวล่าง): เช็คอิน + ใบกำหนดการ ----
-  // 1) เช็คอิน = รหัสนักศึกษา (ผู้จัดสแกนตรวจคนเข้า เทียบ Sheet)
+  // ---- QR ใบกำหนดการ (ซ้ายล่าง) = รูป QR ที่ผู้จัดให้มา ----
   try {
-    const qrUrl = await QRCode.toDataURL(data.student_id, {
-      margin: 0,
-      width: qrSize * scale,
-      color: { dark: '#1F1A17', light: '#FFFFFF' },
-    })
-    ctx.drawImage(await loadImage(qrUrl), leftQRx, qrTop, qrSize, qrSize)
+    ctx.drawImage(await loadImage(SCHEDULE_QR_URL), side, infoTop, qrSize, qrSize)
   } catch { /* ข้าม */ }
-
-  // 2) ใบกำหนดการ = รูป QR ที่ผู้จัดให้มา
-  try {
-    ctx.drawImage(await loadImage(SCHEDULE_QR_URL), rightQRx, qrTop, qrSize, qrSize)
-  } catch { /* ข้าม */ }
-
   ctx.fillStyle = 'rgba(31,26,23,0.5)'
   ctx.font = `500 25px ${THAI}`
   ctx.textAlign = 'center'
-  ctx.fillText('สแกนเช็คอิน (ผู้จัด)', leftQRx + qrSize / 2, capY)
-  ctx.fillText('สแกนดูกำหนดการ', rightQRx + qrSize / 2, capY)
+  ctx.fillText('สแกนดูกำหนดการ', side + qrSize / 2, capY)
   ctx.textAlign = 'left'
 }
 
