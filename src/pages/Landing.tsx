@@ -63,7 +63,7 @@ export default function Landing() {
       <section className="mx-auto max-w-2xl px-6">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <InfoCard label="วันที่" value={EVENT.dateText} />
-          <InfoCard label="เวลาลงทะเบียน" value="17.30 - 19.00 น." />
+          <InfoCard label="เวลาลงทะเบียน" value={EVENT.registerTime} />
           <InfoCard label="เวลาเริ่มงาน" value={EVENT.timeText} />
           <InfoCard label="สถานที่" value={EVENT.venue} />
           <InfoCard label="Dress code" value={EVENT.dressCode} />
@@ -80,14 +80,19 @@ export default function Landing() {
           <DetailCard title="การแต่งกาย (Dress code)" body={EVENT.dressCodeFull} />
           <div className="rounded-2xl bg-white/70 p-6 shadow-sm">
             <p className="leading-relaxed text-ink/80"><span className="font-semibold text-orange">Date :</span> {EVENT.dateText}</p>
-            <p className="mt-1 leading-relaxed text-ink/80"><span className="font-semibold text-orange">Time :</span> เริ่มลงทะเบียน 17.30 - 19.00 น. · งานเริ่มเวลา 19.00 - 22.00 น.</p>
+            <p className="mt-1 leading-relaxed text-ink/80"><span className="font-semibold text-orange">Time :</span> เริ่มลงทะเบียน {EVENT.registerTime} · งานเริ่มเวลา {EVENT.timeText}</p>
           </div>
           <div className="rounded-2xl bg-white/70 p-6 shadow-sm">
-            <p className="mb-3 font-display text-lg font-bold text-orange">กำหนดการ</p>
+            <p className="mb-3 font-display text-lg font-bold text-orange">กำหนดการกิจกรรมภายในงาน</p>
             <ul className="space-y-2 text-ink/80">
-              <li className="flex gap-3"><span className="font-semibold text-orange">17.30</span><span>เริ่มลงทะเบียนหน้างาน (ถึง 19.00 น.)</span></li>
-              <li className="flex gap-3"><span className="font-semibold text-orange">19.00</span><span>เริ่มงาน (ถึง 22.00 น.)</span></li>
+              {EVENT.schedule.map(([t, act]) => (
+                <li key={t} className="flex gap-3">
+                  <span className="w-28 shrink-0 font-semibold text-orange tabular-nums">{t}</span>
+                  <span>{act}</span>
+                </li>
+              ))}
             </ul>
+            <p className="mt-4 text-sm text-ink/50">หมายเหตุ: {EVENT.scheduleNote}</p>
           </div>
         </div>
       </section>
