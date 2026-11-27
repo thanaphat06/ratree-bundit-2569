@@ -111,10 +111,10 @@ export async function renderTicket(canvas: HTMLCanvasElement, data: TicketData) 
   const r2Lbl = infoTop + 156, r2Val = infoTop + 202
   const capY = infoTop + qrSize + 30
   const H = Math.max(capY, r2Val) + 28 + stripH
-  // QR เช็คอิน (รหัส นศ.) วางช่วงล่าง-ขวาของโปสเตอร์ (เล็กลง)
+  // QR เช็คอิน (รหัส นศ.) วางมุมขวาล่างของโปสเตอร์ (เล็ก)
   const ciSize = 128
   const ciX = side + posterW - ciSize - 24
-  const ciY = posterY + Math.round(posterH * 0.64)
+  const ciY = posterBottom - ciSize - 54
 
   canvas.width = W * scale
   canvas.height = H * scale
