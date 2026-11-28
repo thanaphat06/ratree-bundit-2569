@@ -224,7 +224,7 @@ function RegisterWizard({ onDone }: { onDone: () => void }) {
                   </Field>
                 </div>
                 <div className="sm:col-span-2">
-                  <Field label="ข้อความสั้น ๆ ถึงเพื่อน (ไม่บังคับ, ≤ 120)" error={errors.bio?.message}>
+                  <Field label="ข้อความสั้น ๆ ถึงพี่ (ไม่บังคับ, ≤ 120)" error={errors.bio?.message}>
                     <textarea className="field" rows={2} maxLength={120} {...field('bio')} />
                   </Field>
                 </div>
