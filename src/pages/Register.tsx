@@ -156,7 +156,7 @@ function RegisterWizard({ onDone }: { onDone: () => void }) {
                 <Field label="นามสกุล" error={errors.last_name?.message}>
                   <input className="field" {...field('last_name')} />
                 </Field>
-                <Field label="ชื่อเล่น (แสดงตัวใหญ่บนตั๋ว)" error={errors.nickname?.message}>
+                <Field label="ชื่อเล่น" error={errors.nickname?.message}>
                   <input className="field" {...field('nickname')} />
                 </Field>
                 <Field label="รหัสนักศึกษา (อาจารย์/ศิษย์เก่าเว้นว่างได้)" error={errors.student_id?.message}>

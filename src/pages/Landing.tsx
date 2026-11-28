@@ -46,7 +46,7 @@ export default function Landing() {
             ลงทะเบียนรับตั๋ว
           </button>
           <p className="mt-3 max-w-md text-sm text-ink/60">
-            ลงทะเบียนรับตั๋วเพื่อเข้างานของคุณได้แล้ว ตั้งแต่วันนี้ ถึง {EVENT.deadlineText}
+            ลงทะเบียนรับตั๋วเพื่อเข้างานของคุณได้แล้ว ตั้งแต่วันนี้ ถึง {EVENT.deadlineText} เวลา {EVENT.deadlineTimeText}
           </p>
           {total !== null && (
             <p className="mt-3 text-sm text-ink/60">
@@ -76,8 +76,21 @@ export default function Landing() {
 
         {/* ธีมงาน + การแต่งกาย + กำหนดการ */}
         <div className="mt-8 space-y-4">
-          <DetailCard title="Theme · BACK TO SCHOOL" body={EVENT.themeDesc} />
-          <DetailCard title="การแต่งกาย (Dress code)" body={EVENT.dressCodeFull} />
+          {/* Theme — จัดกึ่งกลาง ฟอนต์เล็ก */}
+          <div className="rounded-2xl bg-white/70 p-6 text-center shadow-sm">
+            <p className="mb-2 font-display text-lg font-bold text-orange">Theme · BACK TO SCHOOL</p>
+            <p className="text-sm leading-relaxed text-ink/80">{EVENT.themeDesc}</p>
+          </div>
+          {/* Dress code — intro + แต่ละหมวดบรรทัดละหมวด จัดกึ่งกลาง ฟอนต์เล็ก */}
+          <div className="rounded-2xl bg-white/70 p-6 text-center shadow-sm">
+            <p className="mb-2 font-display text-lg font-bold text-orange">การแต่งกาย (Dress code)</p>
+            <p className="text-sm leading-relaxed text-ink/80">{EVENT.dressCodeIntro}</p>
+            <div className="mt-2 space-y-1 text-sm text-ink/80">
+              {EVENT.dressCodeItems.map((it) => (
+                <p key={it}>{it}</p>
+              ))}
+            </div>
+          </div>
           <div className="rounded-2xl bg-white/70 p-6 shadow-sm">
             <p className="leading-relaxed text-ink/80"><span className="font-semibold text-orange">Date :</span> {EVENT.dateText}</p>
             <p className="mt-1 leading-relaxed text-ink/80"><span className="font-semibold text-orange">Time :</span> เริ่มลงทะเบียน {EVENT.registerTime} · งานเริ่มเวลา {EVENT.timeText}</p>
@@ -98,15 +111,6 @@ export default function Landing() {
       </section>
 
       <SiteFooter />
-    </div>
-  )
-}
-
-function DetailCard({ title, body }: { title: string; body: string }) {
-  return (
-    <div className="rounded-2xl bg-white/70 p-6 shadow-sm">
-      <p className="mb-2 font-display text-lg font-bold text-orange">{title}</p>
-      <p className="leading-relaxed text-ink/80">{body}</p>
     </div>
   )
 }
